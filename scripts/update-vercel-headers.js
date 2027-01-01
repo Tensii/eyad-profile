@@ -17,13 +17,15 @@ cfg.headers = [
         value: [
           "default-src 'self'",
           "base-uri 'self'",
+          "object-src 'none'",
+          "form-action 'self'",
           "frame-ancestors 'none'",
-          "img-src 'self' https: data:",
-          "style-src 'self' 'unsafe-inline' https:",
-          // Allow Vercel Analytics
-          "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
-          "connect-src 'self' https:",
-          "font-src 'self' https: data:",
+          "img-src 'self' data:",
+          // Fonts and styles are self-hosted, and Vercel Analytics is served from /_vercel
+          "style-src 'self'",
+          "script-src 'self'",
+          "connect-src 'self'",
+          "font-src 'self' data:",
         ].join('; '),
       },
     ],

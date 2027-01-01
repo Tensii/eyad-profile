@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const url = 'https://eyad-profile-sigma.vercel.app/';
+const { url } = require('./site');
 const file = 'index.html';
 
 let html = fs.readFileSync(file, 'utf8');
@@ -10,7 +10,7 @@ const jsonld = {
   '@type': 'Person',
   name: 'Eyad Ayoub',
   url,
-  jobTitle: 'Penetration Tester',
+  jobTitle: 'Cyber Security Engineer',
   description:
     'Penetration Tester & Security Researcher — portfolio, certifications, hall of fame, and contact.',
 };

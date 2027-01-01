@@ -1,35 +1,29 @@
 import React from 'react';
+import { CV_PATH, LINKEDIN_URL } from '../data/portfolioData';
+import Terminal from './Terminal';
 
 export default function Hero() {
   return (
-    <div className="hero" data-reveal>
-      <div className="hero-avatar" aria-hidden="true">
-        <span className="hero-avatar__inner">EA</span>
-      </div>
-
+    <section id="top" className="wrap hero">
       <div className="hero-text">
-        <div className="glitch-wrapper">
-          <h1 className="glitch" data-text="Eyad Ayoub">
-            Eyad Ayoub
-          </h1>
-        </div>
-
-        <p className="subtitle">Penetration Tester | Security Researcher</p>
-
-        <div className="hero-cta" aria-label="Primary actions">
-          <a className="btn btn-glow" href="/Eyad-Ayoub-Resume.pdf" download>
+        <h1>
+          Eyad <br />
+          Ayoub
+        </h1>
+        <p className="hero-role">Penetration tester and security researcher</p>
+        <p className="hero-line">
+          I break web, mobile, API and network targets, then help teams fix what I find.
+        </p>
+        <div className="hero-cta">
+          <a className="btn btn-primary" href={CV_PATH} download>
             Download CV
           </a>
-          <a
-            className="btn btn-glow"
-            href="https://www.linkedin.com/in/tensi4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
         </div>
       </div>
-    </div>
+      <Terminal />
+    </section>
   );
 }

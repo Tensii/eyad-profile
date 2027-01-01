@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const url = 'https://eyad-profile-sigma.vercel.app/';
+const { url } = require('./site');
 
 const indexPath = path.join(__dirname, '..', 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');

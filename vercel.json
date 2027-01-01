@@ -1,4 +1,5 @@
 {
+  "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
@@ -23,9 +24,16 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; connect-src 'self' https:; font-src 'self' https: data:"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self' data:"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/eyad-ayoub-cv.pdf",
+      "destination": "/Eyad-Ayoub-Resume.pdf",
+      "permanent": true
     }
   ]
 }

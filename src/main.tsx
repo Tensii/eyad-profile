@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import './portfolio.css';
 import App from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

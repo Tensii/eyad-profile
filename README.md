@@ -1,4 +1,4 @@
-# Eiad Portfolio
+# Eyad Ayoub Portfolio
 
 Personal portfolio website.
 
@@ -30,7 +30,15 @@ npm run format
 npm run typecheck
 ```
 
-## SEO
+## Editing content
+
+Jobs, projects, Hall of Fame, certifications, skills and contact details all live in
+`src/data/portfolioData.ts`. The sections and the hero terminal both read from it.
+
+## SEO and headers
+
+- `scripts/site.js` holds the live URL used by the SEO scripts
+- `scripts/update-vercel-headers.js` writes the security headers in `vercel.json`
 
 - `public/robots.txt`
 - `public/sitemap.xml`

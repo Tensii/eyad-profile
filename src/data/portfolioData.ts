@@ -1,6 +1,16 @@
+export const CV_PATH = '/Eyad-Ayoub-Resume.pdf';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/tensi4';
+export const GITHUB_URL = 'https://github.com/Tensii';
+
+export const ABOUT_TEXT = [
+  'Penetration tester with four years of professional offensive security experience across web, mobile, API, network, and thick client environments. Recognized in bug bounty programs at Google, Sony, IBM, Pfizer, and Epic Games.',
+  'Android security specialist with expertise in dynamic instrumentation, APK reverse engineering, and exploit development. Currently leading a government security engineering team in Eastern Province, Saudi Arabia.',
+];
+
 export type HofItem = {
   name: string;
-  logo: string;
+  /** Leave out when there is no official logo: the company's initial is shown instead. */
+  logo?: string;
 };
 
 export const HOF_ITEMS: HofItem[] = [
@@ -8,24 +18,25 @@ export const HOF_ITEMS: HofItem[] = [
   { name: 'Sony', logo: '/icons/si-sony.svg' },
   { name: 'IBM', logo: '/icons/si-ibm.svg' },
   { name: 'Epic Games', logo: '/icons/si-epicgames.svg' },
+  { name: 'Pfizer', logo: '/pfizer.svg' },
   { name: 'TIDAL', logo: '/icons/si-tidal.svg' },
   { name: 'Grammarly', logo: '/icons/si-grammarly.svg' },
   { name: 'Marriott', logo: '/icons/si-marriott.svg' },
   { name: 'SHEIN', logo: '/icons/i8-shein.png' },
   { name: 'JetBlue', logo: '/icons/si-jetblue.svg' },
-  { name: 'Pfizer', logo: '/pfizer.svg' },
   { name: 'Global', logo: '/global.png' },
-  { name: 'Montea', logo: '/icons/si-homeassistant.svg' },
+  { name: 'Nominet' },
+  { name: 'Montea' },
 ];
 
 export const NAV_ITEMS = [
-  { id: 'about', label: 'about_me' },
-  { id: 'experience', label: 'experience' },
-  { id: 'projects', label: 'projects' },
-  { id: 'hof', label: 'hall_of_fame' },
-  { id: 'certs', label: 'certifications' },
-  { id: 'skills', label: 'skills' },
-  { id: 'contact', label: 'contact' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'hof', label: 'Hall of Fame' },
+  { id: 'certs', label: 'Certifications' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const EXPERIENCE_DATA = [
@@ -86,16 +97,14 @@ export const EXPERIENCE_DATA = [
 export const PROJECTS_DATA = [
   {
     name: 'BreachPilot',
-    desc: 'AI-assisted autonomous penetration testing platform designed to streamline security assessments through intelligent automation and adaptive scanning techniques.',
-    tags: ['AI', 'Python', 'Automation', 'OSINT'],
-    icon: '/icons/bi-lightning-charge.svg',
+    desc: 'AI-assisted recon-to-exploit orchestrator. It takes a target from surface discovery to targeted vulnerability verification, and filters out hardening noise to focus on real exploit candidates.',
+    tags: ['Go', 'AI-assisted', 'Automation', 'Exploit verification'],
     github: 'https://github.com/Tensii/BreachPilot',
   },
   {
     name: 'reconHarvest',
     desc: 'Modular Python reconnaissance framework for automated target mapping, subdomain discovery, and surface area analysis across large-scale environments.',
-    tags: ['Recon', 'Python', 'Security', 'Scalability'],
-    icon: '/icons/bi-radar.svg',
+    tags: ['Python', 'Recon', 'Attack surface mapping'],
     github: 'https://github.com/Tensii/reconHarvest-PythonV',
   },
 ];
@@ -105,44 +114,56 @@ export const CERTIFICATIONS_DATA = [
     name: 'eMAPT',
     sub: 'Mobile Application Penetration Tester',
     href: 'https://certs.ine.com/7b65c7a0-4871-4292-8382-fe277a260ff2#acc.KcR2LF31',
-    logo: '/icons/bi-phone-fill.svg',
   },
   {
     name: 'CAP',
     sub: 'Certified Application Security Practitioner',
     href: 'https://candidate.speedexam.net/certificate.aspx?SSTATE=am4131EniU8ntjp4bO5mXT4EbN2w6ECBRx7UCNm238DyGAghx9RMsz3v1htXv/Yr9NBh+TRqvhUkq/rY7/vNU9PJ0DDqOvdgkhd6d+vkK94=',
-    logo: '/icons/bi-shield-lock-fill.svg',
   },
   {
     name: 'ACE',
     sub: 'API Certified Expert',
     href: 'https://www.credly.com/badges/652d0952-4835-46b1-a63d-b4e4cea1cfe1/public_url',
-    logo: '/icons/bi-braces-asterisk.svg',
   },
 ];
 
 export const SKILLS_DATA = [
-  { name: 'Penetration Testing', icon: '/icons/bi-shield-lock.svg' },
-  { name: 'Web Application Security', icon: '/icons/bi-globe2.svg' },
-  { name: 'Mobile Security Testing', icon: '/icons/bi-phone.svg' },
-  { name: 'API Security Testing', icon: '/icons/bi-braces.svg' },
-  { name: 'Active Directory Security', icon: '/icons/bi-diagram-3.svg' },
-  { name: 'Network Security', icon: '/icons/bi-router.svg' },
-  { name: 'Vulnerability Assessment', icon: '/icons/bi-bug.svg' },
-  { name: 'Security Auditing', icon: '/icons/bi-clipboard-check.svg' },
-  { name: 'Burp Suite', icon: '/icons/si-burpsuite.svg' },
-  { name: 'Metasploit', icon: '/icons/bi-lightning-charge.svg' },
-  { name: 'Nmap', icon: '/icons/bi-radar.svg' },
-  { name: 'OWASP ZAP', icon: '/icons/bi-shield-check.svg' },
-  { name: 'Kali Linux', icon: '/icons/si-kalilinux.svg' },
-  { name: 'Wireshark', icon: '/icons/si-wireshark.svg' },
-  { name: 'Python', icon: '/icons/si-python.svg' },
-  { name: 'Java', icon: '/icons/si-openjdk.svg' },
-  { name: 'JavaScript', icon: '/icons/si-javascript.svg' },
-  { name: 'C/C++', icon: '/icons/si-cplusplus.svg' },
-  { name: 'Go', icon: '/icons/si-go.svg' },
-  { name: 'PowerShell', icon: '/icons/si-powershell.svg' },
-  { name: 'Bash Scripting', icon: '/icons/si-gnubash.svg' },
+  {
+    group: 'Testing',
+    items: [
+      'Web applications',
+      'Mobile (Android)',
+      'APIs',
+      'Networks',
+      'Active Directory',
+      'Thick clients',
+      'Vulnerability assessment',
+      'Security auditing',
+    ],
+  },
+  {
+    group: 'Android tooling',
+    items: ['Frida', 'MobSF', 'Drozer', 'APKTool', 'JADX'],
+  },
+  {
+    group: 'Web and network tooling',
+    items: [
+      'Burp Suite',
+      'OWASP ZAP',
+      'Nuclei',
+      'FFUF',
+      'SQLMap',
+      'Metasploit',
+      'Nmap',
+      'Wireshark',
+      'BloodHound',
+      'Kali Linux',
+    ],
+  },
+  {
+    group: 'Programming',
+    items: ['Go', 'Python', 'Bash', 'PowerShell', 'C/C++', 'Java', 'JavaScript'],
+  },
 ];
 
 export const CONTACT_DATA = [
@@ -150,18 +171,20 @@ export const CONTACT_DATA = [
     label: 'Email',
     value: 'tensi4@protonmail.com',
     href: 'mailto:tensi4@protonmail.com',
-    iconSvg: '/icons/bi-envelope-fill.svg',
   },
   {
     label: 'Phone',
     value: '+966 53 399 1872',
     href: 'tel:+966533991872',
-    iconSvg: '/icons/bi-phone-fill.svg',
   },
   {
     label: 'LinkedIn',
-    value: 'View Profile',
-    href: 'https://www.linkedin.com/in/tensi4',
-    iconSvg: '/icons/si-linkedin.svg',
+    value: 'in/tensi4',
+    href: LINKEDIN_URL,
+  },
+  {
+    label: 'GitHub',
+    value: 'Tensii',
+    href: GITHUB_URL,
   },
 ];
