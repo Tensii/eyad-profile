@@ -30,6 +30,11 @@ cfg.headers = [
       },
     ],
   },
+  {
+    // Vite puts a content hash in these filenames, so they never change
+    source: '/assets/(.*)',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+  },
 ];
 
 fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n');

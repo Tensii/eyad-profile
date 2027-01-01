@@ -139,7 +139,9 @@ h3 {
   overflow-x: auto;
   scrollbar-width: none;
   margin-right: -20px;
-  padding-right: 20px;
+  padding-right: 48px;
+  /* Fades the cut-off link, as a hint that the row scrolls sideways */
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }
 
 .nav ul::-webkit-scrollbar {
@@ -351,6 +353,21 @@ h3 {
 
 .t-shortcuts button:focus-visible {
   outline-offset: -3px;
+}
+
+/* 404 page */
+.not-found {
+  padding-block: 96px;
+}
+
+.not-found h1 {
+  font-size: clamp(2.25rem, 9vw, 4rem);
+  font-weight: 850;
+}
+
+.not-found p {
+  margin-block: 16px 28px;
+  color: var(--muted);
 }
 
 /* Sections: heading on the left, content on the right */
@@ -601,6 +618,7 @@ h3 {
     justify-content: flex-end;
     margin-right: 0;
     padding-right: 0;
+    mask-image: none;
   }
 
   .hero {

@@ -47,15 +47,14 @@ export const EXPERIENCE_DATA = [
     summary:
       'Leading a government security engineering team in Eastern Province, Saudi Arabia, overseeing security operations for critical infrastructure.',
     points: [
-      'Led a team of engineers to manage security posture and operational priorities across the organization.',
-      'Directed security assessments and technical decision-making for complex escalations.',
-      'Improved internal security workflows and reporting quality across various government engagements.',
+      'Lead a team of engineers to manage security posture and operational priorities across the organization.',
+      'Direct security assessments and technical decision-making for complex escalations.',
+      'Improve internal security workflows and reporting quality across various government engagements.',
     ],
-    tags: ['Leadership', 'Security Engineering', 'GovSec', 'Risk Management'],
   },
   {
     company: 'CyberGulf',
-    role: 'Penetration Tester',
+    role: 'Penetration Tester (Contract)',
     date: '2024/09 – 2024/12',
     summary:
       'Delivered web/mobile/API security testing engagements and helped standardize testing processes and client scoping.',
@@ -64,7 +63,6 @@ export const EXPERIENCE_DATA = [
       'Created internal guidelines to standardize testing methodology and reporting.',
       'Bridged technical team and sales to ensure accurate scope and expectations.',
     ],
-    tags: ['Web', 'Mobile', 'API', 'Reporting'],
   },
   {
     company: 'Pentix',
@@ -77,7 +75,6 @@ export const EXPERIENCE_DATA = [
       'Translated findings into clear remediation plans for dev/infra teams.',
       'Researched emerging threats to keep testing coverage current.',
     ],
-    tags: ['Assessments', 'Threat Research', 'Remediation'],
   },
   {
     company: 'Resecurity',
@@ -90,7 +87,6 @@ export const EXPERIENCE_DATA = [
       'Conducted network/security audits and documented risks and mitigations.',
       'Automated scanning to surface potential security threats at scale.',
     ],
-    tags: ['Research', 'Automation', 'Auditing'],
   },
 ];
 

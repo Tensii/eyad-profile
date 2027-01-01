@@ -120,10 +120,11 @@ export default function Terminal() {
     { id: 0, command: 'whoami', output: COMMANDS.whoami.run() },
   ]);
   const [value, setValue] = useState('');
+  // Newest first. Kept apart from the entries so that `clear` does not lose it.
+  const [history, setHistory] = useState<string[]>(['whoami']);
   const [cursor, setCursor] = useState(-1);
   const nextId = useRef(1);
   const screen = useRef<HTMLDivElement>(null);
-  const history = entries.map((e) => e.command).reverse();
 
   useEffect(() => {
     const el = screen.current;
@@ -138,6 +139,7 @@ export default function Terminal() {
     setValue('');
     setCursor(-1);
     if (!command) return;
+    setHistory((prev) => [command, ...prev].slice(0, 50));
     if (command.toLowerCase() === 'clear') {
       setEntries([]);
       return;

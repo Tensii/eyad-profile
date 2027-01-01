@@ -22,6 +22,9 @@ npm run build
 npm run preview
 ```
 
+The build also renders the page into `dist/index.html` (`scripts/prerender.mjs`), so the content
+is readable without JavaScript. `404.html` is the not-found page.
+
 ## Quality
 
 ```bash

@@ -10,6 +10,7 @@ const jsonld = {
   '@type': 'Person',
   name: 'Eyad Ayoub',
   url,
+  sameAs: ['https://www.linkedin.com/in/tensi4', 'https://github.com/Tensii'],
   jobTitle: 'Cyber Security Engineer',
   description:
     'Penetration Tester & Security Researcher — portfolio, certifications, hall of fame, and contact.',

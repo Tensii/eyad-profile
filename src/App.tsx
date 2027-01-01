@@ -29,7 +29,9 @@ function App() {
         <Contact />
       </main>
       <footer className="wrap footer">
-        <p>© {new Date().getFullYear()} Eyad Ayoub (@Tensi4). All rights reserved.</p>
+        <p suppressHydrationWarning>
+          © {new Date().getFullYear()} Eyad Ayoub (@Tensi4). All rights reserved.
+        </p>
       </footer>
       <Analytics />
     </>
