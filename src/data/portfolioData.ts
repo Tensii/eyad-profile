@@ -5,6 +5,7 @@ export const GITHUB_URL = 'https://github.com/Tensii';
 export const ABOUT_TEXT = [
   'Penetration tester with four years of professional offensive security experience across web, mobile, API, network, and thick client environments. Recognized in bug bounty programs at Google, Sony, IBM, Pfizer, and Epic Games.',
   'Android security specialist with expertise in dynamic instrumentation, APK reverse engineering, and exploit development. Currently leading a government security engineering team in Eastern Province, Saudi Arabia.',
+  'Studying for a BSc in Computer Engineering at El-Neelain University.',
 ];
 
 export type HofItem = {
