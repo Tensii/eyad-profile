@@ -7,8 +7,7 @@ export default function Hero() {
     <section id="top" className="wrap hero">
       <div className="hero-text">
         <h1>
-          Eyad <br />
-          Ayoub
+          <span>Eyad</span> <span>Ayoub</span>
         </h1>
         <p className="hero-role">Penetration tester and security researcher</p>
         <p className="hero-line">

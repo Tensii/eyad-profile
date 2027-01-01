@@ -160,9 +160,9 @@ export default function Terminal() {
     <div className="terminal" role="group" aria-label="Interactive terminal">
       <div className="t-screen" ref={screen} role="log" tabIndex={0} aria-label="Terminal output">
         {entries.map((entry) => (
-          <div key={entry.id} className="t-entry">
+          <div key={entry.id} className={entry.id === 0 ? 't-entry t-intro' : 't-entry'}>
             <p className="t-prompt">
-              <span>tensi4:~$</span> {entry.command}
+              <span>tensi4:~$</span> <kbd>{entry.command}</kbd>
             </p>
             {entry.output}
           </div>

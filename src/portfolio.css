@@ -149,6 +149,7 @@ h3 {
 }
 
 .nav li a {
+  position: relative;
   display: flex;
   align-items: center;
   height: var(--nav-h);
@@ -168,9 +169,21 @@ h3 {
   color: var(--text);
 }
 
+.nav li a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--violet);
+  transform: scaleX(0);
+}
+
+.nav li a[aria-current]::after {
+  transform: none;
+}
+
 .nav li a[aria-current] {
   color: var(--text);
-  box-shadow: inset 0 -3px var(--violet);
 }
 
 /* Hero */
@@ -190,6 +203,10 @@ h3 {
   font-weight: 850;
   line-height: 0.92;
   letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 .hero-role {
@@ -283,6 +300,11 @@ h3 {
 .t-prompt span,
 .t-form label {
   color: var(--violet);
+}
+
+.t-prompt kbd {
+  display: inline-block;
+  font: inherit;
 }
 
 .t-dim {
@@ -450,9 +472,18 @@ h3 {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  padding: 28px 24px;
+  padding: 32px 24px 28px;
   background: var(--panel);
-  border-top: 4px solid var(--violet);
+  position: relative;
+}
+
+.project::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--violet);
+  transform-origin: left;
 }
 
 .project h3 {
@@ -643,8 +674,183 @@ h3 {
   }
 }
 
+/* Motion. Everything here is optional: without it the page is complete and static.
+   Entrances move `translate`, hovers move `transform`, so the two never fight. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Page load: name, then text, then the terminal types its first command */
+  .hero h1 span,
+  .hero-role,
+  .hero-line,
+  .hero-cta,
+  .terminal {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero h1 span + span {
+    animation-delay: 0.08s;
+  }
+
+  .hero-role {
+    animation-delay: 0.18s;
+  }
+
+  .hero-line {
+    animation-delay: 0.24s;
+  }
+
+  .hero-cta {
+    animation-delay: 0.3s;
+  }
+
+  .terminal {
+    animation-delay: 0.2s;
+  }
+
+  .t-intro kbd {
+    animation: type 0.5s steps(6) 0.8s both;
+  }
+
+  /* Terminal output prints line by line */
+  .t-entry > p:not(.t-prompt) {
+    animation: appear 0.25s ease-out both;
+  }
+
+  .t-entry > p:nth-child(3) {
+    animation-delay: 0.05s;
+  }
+
+  .t-entry > p:nth-child(4) {
+    animation-delay: 0.1s;
+  }
+
+  .t-entry > p:nth-child(5) {
+    animation-delay: 0.15s;
+  }
+
+  .t-entry > p:nth-child(n + 6) {
+    animation-delay: 0.2s;
+  }
+
+  .t-intro > p:nth-child(2) {
+    animation-delay: 1.4s;
+  }
+
+  .t-intro > p:nth-child(3) {
+    animation-delay: 1.55s;
+  }
+
+  .nav ul {
+    scroll-behavior: smooth;
+  }
+
+  .nav li a,
+  .btn,
+  .cert-name {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .nav li a::after {
+    transition: transform 0.25s ease-out;
+  }
+
+  .project,
+  .hof-list img,
+  .hof-initial {
+    transition: transform 0.25s ease-out;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:active) {
+      transform: translateY(-2px);
+    }
+
+    .project:hover {
+      transform: translateY(-6px);
+    }
+
+    .hof-list li:hover :is(img, .hof-initial) {
+      transform: scale(1.2);
+    }
+
+    .certs a:hover .cert-name {
+      transform: translateX(6px);
+    }
+  }
+
+  /* Scrolling: content rises as it enters. Browsers without scroll timelines show it as is. */
+  @supports (animation-timeline: view()) {
+    .row > h2,
+    .about-body p,
+    .job,
+    .project,
+    .hof h2,
+    .hof-intro,
+    .certs li,
+    .skills > div,
+    .contact > div {
+      animation: rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140px;
+    }
+
+    .project::before {
+      animation: draw ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+
+    .hof-list img,
+    .hof-initial {
+      animation: pop ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 120px;
+    }
   }
 }
